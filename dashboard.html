@@ -1,0 +1,192 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAPPY MD - Login</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#050505;color:white;
+font-family:Arial,sans-serif;
+display:flex;justify-content:center;
+align-items:center;min-height:100vh;
+}
+.container{
+width:90%;max-width:390px;
+background:#111;padding:28px;
+border:1px solid #00ff88;
+border-radius:16px;text-align:center;
+}
+h1{color:#00ff88}
+input{
+width:100%;padding:14px;margin:9px 0;
+background:#222;color:white;
+border:1px solid #333;border-radius:8px;
+}
+button{
+width:100%;padding:14px;margin-top:12px;
+background:#00ff88;border:0;
+border-radius:8px;font-weight:bold;
+}
+.switch{color:#00ff88;cursor:pointer}
+#message{font-size:14px;margin-top:15px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>PAPPY MD</h1>
+<p>OFFICIAL BOT PANEL</p>
+
+<div id="login">
+<h2>LOGIN</h2>
+<input id="loginUser" placeholder="Username">
+<input id="loginPass" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p>Huna akaunti? <span class="switch" onclick="showRegister()">REGISTER</span></p>
+</div>
+
+<div id="register" style="display:none">
+<h2>CREATE ACCOUNT</h2>
+<input id="name" placeholder="Jina lako">
+<input id="username" placeholder="Username">
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password (herufi 8+)">
+<button onclick="register()">REGISTER</button>
+<p>Una akaunti? <span class="switch" onclick="showLogin()">LOGIN</span></p>
+</div>
+
+<p id="message"></p>
+</div>
+
+<script>
+function showRegister(){
+document.getElementById('login').style.display='none';
+document.getElementById('register').style.display='block';
+document.getElementById('message').textContent='';
+}
+function showLogin(){
+document.getElementById('register').style.display='none';
+document.getElementById('login').style.display='block';
+document.getElementById('message').textContent='';
+}
+
+async function register(){
+const data={
+name:document.getElementById('name').value.trim(),
+username:document.getElementById('username').value.trim(),
+email:document.getElementById('email').value.trim(),
+password:document.getElementById('password').value
+};
+try{
+const response=await fetch('/api/register',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+document.getElementById('message').textContent=result.message;
+if(response.ok) showLogin();
+}catch(error){
+document.getElementById('message').textContent='Server haipatikani.';
+}
+}
+
+async function login(){
+const data={
+username:document.getElementById('loginUser').value.trim(),
+password:document.getElementById('loginPass').value
+};
+try{
+const response=await fetch('/api/login',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+document.getElementById('message').textContent=result.message;
+if(response.ok){
+localStorage.setItem('pappyUser',JSON.stringify(result.user));
+}
+}catch(error){
+document.getElementById('message').textContent='Server haipatikani.';
+}
+}
+</script>
+</body>
+</html>
